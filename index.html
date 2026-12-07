@@ -2166,7 +2166,7 @@ function submitForm(){
   fetch('https://formspree.io/f/xjgqkybw',{
     method:'POST',
     headers:{'Content-Type':'application/json','Accept':'application/json'},
-    body:JSON.stringify({name:name,company:document.getElementById('fcompany').value,email:email,tel:document.getElementById('ftel').value,type:type,message:msg})
+    body:JSON.stringify({name:name,company:document.getElementById('fcompany').value,email:email,tel:document.getElementById('ftel').value,type:type,message:msg,_cc:'k_teranishi@sanyo-seifun.com,y_katsura@sanyo-seifun.com'})
   }).finally(function(){
     document.getElementById('contactForm').style.display='none';
     document.getElementById('successMsg').style.display='block';
@@ -2205,6 +2205,7 @@ async function submitDSOrder() {
         _subject: `【小口販売見積り依頼】${product} ${qty}袋 / ${name}`,
         message: body,
         _replyto: email,
+        _cc: 'k_teranishi@sanyo-seifun.com,y_katsura@sanyo-seifun.com',
       })
     });
     if (res.ok) {
@@ -2256,6 +2257,7 @@ async function submitHFOrder() {
         _subject: `【見積り依頼】ホミニーフィード ${qty}袋 / ${name}`,
         message: body,
         _replyto: email,
+        _cc: 'k_teranishi@sanyo-seifun.com,y_katsura@sanyo-seifun.com',
       })
     });
     if (res.ok) {
